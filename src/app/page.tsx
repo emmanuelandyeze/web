@@ -1,65 +1,69 @@
-import Image from "next/image";
+import HeroCard from '@/components/HeroCard';
+import AssetList from '@/components/AssetList';
+import { Wallet, Bell, Settings, Search } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="max-w-5xl mx-auto px-4 py-8 md:py-12 space-y-12">
+      {/* Navigation Header */}
+      <header className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 bg-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-200">
+            <Wallet className="text-white" size={22} />
+          </div>
+          <h1 className="text-2xl font-black tracking-tighter text-slate-900">Crypto Dashboard</h1>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <div className="flex items-center gap-4">
+          <div className="hidden md:flex items-center px-4 py-2.5 bg-white border border-slate-100 shadow-sm rounded-xl gap-2 group transition-all focus-within:ring-2 focus-within:ring-blue-100">
+            <Search size={18} className="text-slate-300 group-focus-within:text-blue-500 transition-colors" />
+            <input
+              type="text"
+              placeholder="Search assets..."
+              className="bg-transparent border-none outline-none text-sm w-56 text-slate-900 placeholder:text-slate-400 font-medium"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+          <button className="p-2.5 bg-white border border-slate-100 rounded-xl text-slate-400 hover:text-blue-600 hover:border-blue-100 transition-all shadow-sm">
+            <Bell size={20} />
+          </button>
+          <button className="p-2.5 bg-white border border-slate-100 rounded-xl text-slate-400 hover:text-slate-600 transition-all shadow-sm">
+            <Settings size={20} />
+          </button>
         </div>
-      </main>
-    </div>
+      </header>
+
+      {/* Hero Section */}
+      <HeroCard />
+
+      {/* Main Content */}
+      <section className="space-y-8">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-black text-slate-900 tracking-tight">Portfolio Overview</h2>
+          <div className="flex gap-3">
+            <button className="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition-all shadow-sm">
+              History
+            </button>
+            <button className="px-5 py-2.5 bg-blue-600 rounded-xl text-sm font-bold text-white shadow-lg shadow-blue-200 hover:scale-[1.02] transition-all active:scale-95">
+              Add Asset
+            </button>
+          </div>
+        </div>
+
+        <AssetList />
+      </section>
+
+      {/* Footer Info */}
+      <footer className="pt-16 pb-8 border-t border-slate-100 text-slate-400 text-xs flex flex-col md:flex-row justify-between gap-6">
+        <div className="space-y-2">
+          <p className="font-bold text-slate-500">Crypto Dashboard</p>
+          <p>© 2026. All price data provided by CoinGecko.</p>
+        </div>
+        <div className="flex gap-8 font-semibold">
+          <a href="#" className="hover:text-blue-600 transition-colors">Terms</a>
+          <a href="#" className="hover:text-blue-600 transition-colors">Privacy</a>
+          <a href="#" className="hover:text-blue-600 transition-colors">Help Center</a>
+        </div>
+      </footer>
+    </main>
   );
 }

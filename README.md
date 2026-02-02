@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Crypto Portfolio Dashboard
 
-## Getting Started
+A production-grade cryptocurrency financial dashboard built with Next.js, TypeScript, Zustand, and TanStack Query.
 
-First, run the development server:
+## Architecture Decisions
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 1. Service Layer & Adapters
+We use a dedicated service layer (`src/services/cryptoService.ts`) to abstract API calls. This ensures that if we switch providers (e.g., from CoinGecko to CoinMarketCap), we only change one file. An adapter pattern is used to map raw API responses to our clean `Asset` interface, providing type safety throughout the UI.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Pure Calculation Logic
+All financial calculations (P&L, Total Balance) are extracted into pure, testable functions in `src/utils/calculations.ts`. This separation of "Functional Core" from "Imperative Shell" (React components) enables 100% unit test coverage for critical financial logic.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Atomic & Performance-First Components
+Components are designed to handle high-frequency data updates. We use `useMemo` for derived states to prevent unnecessary re-renders and `framer-motion` for hardware-accelerated animations, ensuring a "jitter-free" experience during price refreshes.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## State Strategy
 
-## Learn More
+### Persistent Client State (Zustand)
+We use **Zustand** with the `persist` middleware to manage the user's "Wallet" (asset quantities). This provides a lightweight, performant way to store static data that survives page refreshes without the boilerplate of Redux.
 
-To learn more about Next.js, take a look at the following resources:
+### Server State & Polling (TanStack Query)
+**TanStack Query** manages all live price data. It handles:
+- **Polling**: Automatic 10s refreshes.
+- **Caching**: Stale-while-revalidate logic.
+- **Loading/Error States**: Providing built-in flags for robust UI synchronization.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Derived State
+We avoid storing calculated values in local state. Instead, we derive "Total Balance" and "PnL" on the fly using `useMemo`, ensuring the UI is always a direct reflection of the underlying quantity and the latest price.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Trade-offs
 
-## Deploy on Vercel
+- **Polling vs. WebSockets**: We chose polling (10s) to stay within the CoinGecko Free/Demo API limits. While WebSockets offer lower latency, they are more complex to scale and require a provider that supports them.
+- **Vitest vs. Jest**: Vitest was chosen for its native ESM support and performance, offering significantly faster test execution times in a Next.js environment compared to traditional Jest setups.
+- **Mock Wallet**: For this dashboard, we use a manual quantity entry system rather than full Web3 wallet integration to focus on state and performance architecture rather than blockchain connectivity.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Future Improvements
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Sparkline Charts**: Incorporate historical price data with SVG charts for each asset row to show trends over 7 days.
+2. **Advanced Filtering**: Add sorting by P&L %, Total Value, and Alphabetical name, along with a more robust search.
+3. **E2E Testing**: Add Playwright or Cypress tests to verify the full user flow (adding an asset -> price update -> P&L change).
+4. **Localization**: Support for different currencies (GBP, EUR, JPY) using `Intl.NumberFormat` dynamically based on user settings.
+
+---
+*Developed by Emmanuel Andy Eze*
