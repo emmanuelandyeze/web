@@ -6,10 +6,11 @@ import AssetRow from './AssetRow';
 import { AlertCircle, RefreshCw, LayoutGrid } from 'lucide-react';
 
 export default function AssetList() {
-    const { data, isLoading, isError, refetch } = useCryptoPrices();
+    const { data, isLoading, isError, refetch, isFetching } = useCryptoPrices();
     const wallet = usePortfolioStore((state) => state.wallet);
 
-    if (isLoading) {
+    if (isLoading || (isError && isFetching)) {
+
         return (
             <div className="space-y-4 mt-8">
                 {[1, 2, 3].map((i) => (
