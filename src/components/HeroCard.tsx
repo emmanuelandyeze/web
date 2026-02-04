@@ -70,7 +70,6 @@ export default function HeroCard() {
                 </div>
             </div>
 
-            {/* Decorative pulse effect */}
             <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-colors duration-500" />
         </div>
     );

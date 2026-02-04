@@ -5,7 +5,6 @@ import { Wallet, Bell, Settings, Search } from 'lucide-react';
 export default function Home() {
   return (
     <main className="max-w-5xl mx-auto px-4 py-8 md:py-12 space-y-12">
-      {/* Navigation Header */}
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 bg-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-200">
@@ -32,10 +31,8 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Hero Section */}
       <HeroCard />
 
-      {/* Main Content */}
       <section className="space-y-8">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-black text-slate-900 tracking-tight">Portfolio Overview</h2>
@@ -52,7 +49,6 @@ export default function Home() {
         <AssetList />
       </section>
 
-      {/* Footer Info */}
       <footer className="pt-16 pb-8 border-t border-slate-100 text-slate-400 text-xs flex flex-col md:flex-row justify-between gap-6">
         <div className="space-y-2">
           <p className="font-bold text-slate-500">Crypto Dashboard</p>

@@ -13,14 +13,13 @@ describe('Financial Calculations', () => {
     };
 
     const mockWallet = {
-        bitcoin: 1, // 50000
-        ethereum: 10, // 30000
-        // Total = 80000
+        bitcoin: 1,
+        ethereum: 10,
     };
 
     const mockChanges = {
-        bitcoin: 10, // Price 24h ago = 50000 / 1.1 = 45454.54
-        ethereum: -5, // Price 24h ago = 3000 / 0.95 = 3157.89
+        bitcoin: 10,
+        ethereum: -5,
     };
 
     it('calculates total balance correctly', () => {

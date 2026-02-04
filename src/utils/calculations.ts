@@ -39,7 +39,6 @@ export const calculatePnL = (
         const changePct = changePercentages[id] || 0;
         const value = currentPrice * quantity;
 
-        // Price 24h ago = currentPrice / (1 + changePct/100)
         const price24hAgo = currentPrice / (1 + changePct / 100);
         const value24hAgo = price24hAgo * quantity;
 
