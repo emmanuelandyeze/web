@@ -8,10 +8,10 @@ A production-grade cryptocurrency financial dashboard built with Next.js, TypeSc
 We use a dedicated service layer (`src/services/cryptoService.ts`) to abstract API calls. This ensures that if we switch providers (e.g., from CoinGecko to CoinMarketCap), we only change one file. An adapter pattern is used to map raw API responses to our clean `Asset` interface, providing type safety throughout the UI.
 
 ### 2. Pure Calculation Logic
-All financial calculations (P&L, Total Balance) are extracted into pure, testable functions in `src/utils/calculations.ts`. This separation of "Functional Core" from "Imperative Shell" (React components) enables 100% unit test coverage for critical financial logic.
+All financial calculations (P&L, Total Balance) are extracted into pure, testable functions in `src/utils/calculations.ts`. This separation of "Functional Core" from the React components enables 100% unit test coverage for critical financial logic.
 
 ### 3. Atomic & Performance-First Components
-Components are designed to handle high-frequency data updates. We use `useMemo` for derived states to prevent unnecessary re-renders and `framer-motion` for hardware-accelerated animations, ensuring a "jitter-free" experience during price refreshes.
+Components are designed to handle high-frequency data updates. We use `useMemo` for derived states to prevent unnecessary re-renders and `framer-motion` for animations, ensuring a smooth experience during price refreshes.
 
 ## State Strategy
 
